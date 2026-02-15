@@ -1,0 +1,371 @@
+/* =========================
+   GLOBAL RESET
+========================= */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* =========================
+   BODY
+========================= */
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: #f4f7fc;
+  color: #333;
+  line-height: 1.6;
+}
+
+/* =========================
+   HEADER
+========================= */
+header {
+  background: linear-gradient(135deg, #004aad, #007bff);
+  color: white;
+  padding: 30px 15px;
+  text-align: center;
+}
+
+header h1 {
+  font-size: 2rem;
+}
+
+header p {
+  font-size: 1rem;
+  margin-top: 8px;
+  opacity: 0.9;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+nav {
+  background: white;
+  padding: 12px;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+nav a {
+  margin: 0 15px;
+  text-decoration: none;
+  color: #004aad;
+  font-weight: 600;
+}
+
+nav a:hover {
+  text-decoration: underline;
+}
+
+/* =========================
+   MAIN CONTENT BOX
+========================= */
+.box {
+  background: white;
+  width: 90%;
+  max-width: 850px;
+  margin: 30px auto;
+  padding: 30px;
+  border-radius: 14px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+  text-align: center;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+button {
+  background: #004aad;
+  color: white;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 25px;
+  font-size: 1rem;
+  cursor: pointer;
+  margin-top: 15px;
+}
+
+button:hover {
+  background: #003a8c;
+}
+
+/* =========================
+   CODING & COMMUNICATION CARDS
+========================= */
+.card-section {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 25px;
+  margin: 40px auto;
+  width: 90%;
+}
+
+.card {
+  background: white;
+  width: 240px;
+  padding: 25px;
+  border-radius: 16px;
+  text-align: center;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+  transition: 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+}
+
+.card h2 {
+  font-size: 1.2rem;
+  margin-bottom: 10px;
+  color: #004aad;
+}
+
+.card p {
+  font-size: 0.95rem;
+}
+
+/* =========================
+   EMOJI / MOOD CARDS
+========================= */
+.emoji-card {
+  background: white;
+  width: 150px;
+  height: 130px;
+  border-radius: 18px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+  font-size: 2.2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.emoji-card p {
+  font-size: 1rem;
+  margin-top: 5px;
+}
+
+.emoji-card:hover {
+  transform: scale(1.05);
+}
+
+/* =========================
+   MOOD RESULT / MOTIVATION
+========================= */
+.mood-container,
+.motivation-container {
+  background: white;
+  width: 90%;
+  max-width: 700px;
+  margin: 60px auto;
+  padding: 40px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+}
+
+.mood-container h1,
+.motivation-container h1 {
+  color: #004aad;
+  margin-bottom: 15px;
+}
+
+.mood-text,
+.motivation-text {
+  font-size: 1.1rem;
+  margin-bottom: 30px;
+}
+
+/* =========================
+   QUIZ BUTTONS
+========================= */
+.quiz-btn {
+  display: block;
+  width: 70%;
+  margin: 12px auto;
+  padding: 12px;
+  border-radius: 20px;
+  border: none;
+  background: #e9f1ff;
+  color: #004aad;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.quiz-btn:hover {
+  background: #004aad;
+  color: white;
+}
+
+/* =========================
+   DASHBOARD LIST
+========================= */
+.dashboard-list {
+  text-align: left;
+  max-width: 400px;
+  margin: auto;
+}
+
+.dashboard-list li {
+  margin: 10px 0;
+}
+
+/* =========================
+   FOOTER / BACK BUTTON
+========================= */
+.back-container {
+  text-align: center;
+  margin: 30px 0;
+}
+
+.back-btn {
+  background: #007bff;
+  padding: 12px 26px;
+  border-radius: 30px;
+  color: white;
+  border: none;
+  font-size: 1rem;
+}
+
+.back-btn:hover {
+  background: #005fcc;
+}
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* HEADER */
+.main-header {
+  background: #0b6ef3;
+  color: white;
+  padding: 15px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 1.4rem;
+  font-weight: bold;
+}
+
+.top-nav a {
+  color: white;
+  margin-left: 20px;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+/* HERO */
+.hero {
+  background: #0b6ef3;
+  color: white;
+  text-align: center;
+  padding: 55px 20px;
+}
+
+.hero h1 {
+  font-size: 2.4rem;
+}
+
+.hero p {
+  margin-top: 10px;
+  font-size: 1.1rem;
+}
+
+/* CARDS */
+.home-cards {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  padding: 50px 20px;
+  background: #f2f4f7;
+  flex-wrap: wrap;
+}
+
+.home-card {
+  background: white;
+  width: 260px;
+  padding: 25px;
+  border-radius: 16px;
+  text-align: center;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+}
+
+.home-card img {
+  width: 110px;
+  margin-bottom: 15px;
+}
+
+.home-card h2 {
+  margin-bottom: 15px;
+}
+
+.home-card button {
+  background: #ff884d;
+  color: white;
+  border: none;
+  padding: 10px 28px;
+  border-radius: 25px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.home-card button:hover {
+  background: #ff6f2c;
+}
+
+/* FOOTER */
+.footer {
+  text-align: center;
+  padding: 15px;
+  background: #f2f4f7;
+  font-size: 0.9rem;
+}
+/* ===== QUIZ OPTIONS FIX ===== */
+.quiz-btn {
+  display: block;
+  width: 80%;
+  margin: 12px auto;
+  padding: 14px;
+  font-size: 1rem;
+  text-align: center;
+
+  background-color: #eaf2ff;   /* light blue */
+  color: #004aad;              /* dark blue text */
+
+  border: 2px solid #004aad;
+  border-radius: 30px;
+  cursor: pointer;
+}
+
+.quiz-btn:hover {
+  background-color: #004aad;
+  color: white;
+}
+/* Quiz option states */
+.quiz-btn.correct {
+  background-color: #28a745;   /* green */
+  color: white;
+  border-color: #28a745;
+}
+
+.quiz-btn.wrong {
+  background-color: #dc3545;   /* red */
+  color: white;
+  border-color: #dc3545;
+}
+
+/* disable hover after click */
+.quiz-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.9;
+}

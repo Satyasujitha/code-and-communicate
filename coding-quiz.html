@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coding Quiz</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+
+<header class="main-header">
+  <div class="logo">Code & Communicate</div>
+</header>
+
+<section class="hero">
+  <h1>Coding Quiz 💻</h1>
+  <p id="timer">Time Left: 90 sec</p>
+  <p id="progress"></p>
+</section>
+
+<div class="box" id="quizBox"></div>
+
+<div class="back-container">
+  <a href="quiz.html"><button class="back-btn">← Back to Quiz</button></a>
+</div>
+
+<script>
+/* ========= QUESTIONS ========= */
+let questions = [
+  {
+    q: "HTML is mainly used for?",
+    options: ["Creating web page structure","Database management","Game development","Image editing"],
+    answerIndex: 0
+  },
+  {
+    q: "Which tag is used for the largest heading?",
+    options: ["<h6>","<h1>","<p>","<head>"],
+    answerIndex: 1
+  },
+  {
+    q: "CSS is used to?",
+    options: ["Style web pages","Write logic","Store data","Run servers"],
+    answerIndex: 0
+  },
+  {
+    q: "Which language adds interactivity to web pages?",
+    options: ["HTML","CSS","JavaScript","Python"],
+    answerIndex: 2
+  },
+  {
+    q: "Which symbol is used for comments in JavaScript?",
+    options: ["//","<!-- -->","#","**"],
+    answerIndex: 0
+  }
+];
+
+/* ========= SHUFFLE ========= */
+function shuffle(arr){
+  for(let i=arr.length-1;i>0;i--){
+    let j=Math.floor(Math.random()*(i+1));
+    [arr[i],arr[j]]=[arr[j],arr[i]];
+  }
+}
+shuffle(questions);
+
+let index=0, score=0, time=90, timerInterval;
+
+/* ========= LOAD QUESTION ========= */
+function loadQuestion(){
+  if(index>=questions.length){ endQuiz(); return; }
+
+  const q=questions[index];
+  let opts=q.options.map((t,i)=>({t,i}));
+  shuffle(opts);
+
+  progress.innerText=`Question ${index+1} / ${questions.length}`;
+
+  quizBox.innerHTML=`
+    <h3>${q.q}</h3>
+    ${opts.map(o=>{
+      let safe=o.t.replace(/</g,"&lt;").replace(/>/g,"&gt;");
+      return `<button class="quiz-btn"
+        onclick="checkAnswer(this,${o.i})">${safe}</button>`;
+    }).join("")}
+  `;
+}
+
+/* ========= CHECK ANSWER ========= */
+function checkAnswer(btn,selected){
+  document.querySelectorAll(".quiz-btn").forEach(b=>b.disabled=true);
+  let correct=questions[index].answerIndex;
+
+  if(selected===correct){
+    btn.classList.add("correct");
+    score++;
+  }else{
+    btn.classList.add("wrong");
+    document.querySelectorAll(".quiz-btn")[correct].classList.add("correct");
+  }
+
+  setTimeout(()=>{ index++; loadQuestion(); },1200);
+}
+
+/* ========= END QUIZ ========= */
+function endQuiz(){
+  clearInterval(timerInterval);
+  let percent=Math.round((score/questions.length)*100);
+
+  quizBox.innerHTML=`
+    <h2>Quiz Completed 🎉</h2>
+    <p><b>Score:</b> ${score}/${questions.length}</p>
+    <p><b>Percentage:</b> ${percent}%</p>
+    <button onclick="generateCertificate('Coding')">
+      Download Certificate 📄
+    </button>
+  `;
+
+  localStorage.setItem("codingQuizScore",score);
+  localStorage.setItem("codingQuizPercent",percent);
+}
+
+/* ========= TIMER ========= */
+timerInterval=setInterval(()=>{
+  time--;
+  timer.innerText="Time Left: "+time+" sec";
+  if(time<=0) endQuiz();
+},1000);
+
+/* ========= CERTIFICATE ========= */
+function generateCertificate(type) {
+  const name = prompt("Enter your name for certificate:");
+  if (!name) return;
+
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF("portrait", "mm", "a4");
+
+  const percent = Math.round((score / questions.length) * 100);
+  const date = new Date().toLocaleDateString();
+
+  /* ===== Background Border ===== */
+  doc.setLineWidth(2);
+  doc.rect(10, 10, 190, 277);
+
+  /* ===== Title ===== */
+  doc.setFont("times", "bold");
+  doc.setFontSize(26);
+  doc.text("Certificate of Completion", 105, 35, { align: "center" });
+
+  /* ===== Subtitle ===== */
+  doc.setFontSize(14);
+  doc.setFont("times", "normal");
+  doc.text("This is proudly presented to", 105, 55, { align: "center" });
+
+  /* ===== Name ===== */
+  doc.setFontSize(22);
+  doc.setFont("times", "bold");
+  doc.text(name.toUpperCase(), 105, 72, { align: "center" });
+
+  /* ===== Description ===== */
+  doc.setFontSize(14);
+  doc.setFont("times", "normal");
+  doc.text(
+    `for successfully completing the ${type} Quiz\n` +
+    `under the Code & Communicate learning platform.`,
+    105,
+    95,
+    { align: "center" }
+  );
+
+  /* ===== Score Section ===== */
+  doc.setFontSize(16);
+  doc.setFont("times", "bold");
+  doc.text(`Score: ${score} / ${questions.length}`, 105, 125, { align: "center" });
+  doc.text(`Percentage: ${percent}%`, 105, 135, { align: "center" });
+
+  /* ===== Performance Message ===== */
+  doc.setFontSize(14);
+  doc.setFont("times", "italic");
+
+  let message = "Good effort! Keep practicing 👍";
+  if (percent >= 80) message = "Excellent Performance 🌟";
+  else if (percent >= 60) message = "Very Good Job 👏";
+
+  doc.text(message, 105, 155, { align: "center" });
+
+  /* ===== Footer ===== */
+  doc.setFont("times", "normal");
+  doc.setFontSize(12);
+  doc.text(`Date: ${date}`, 25, 250);
+  doc.text("Instructor Signature", 145, 250);
+
+  /* ===== Save PDF ===== */
+  doc.save(`${type}_Quiz_Certificate_${name}.pdf`);
+}
+
+loadQuestion();
+</script>
+</body>
+</html>
